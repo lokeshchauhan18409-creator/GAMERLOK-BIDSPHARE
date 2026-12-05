@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Auction Room — GamerLOK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="47568d6e35da829c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-cyan': '#06B6D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'light-primary': '#6D3BD7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9DDFF',
+        'light-on-primary-container': '#23005C',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F6FF',
+        'light-on-secondary-container': '#001F26',
+        'light-surface': '#F8F9FC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F0F0FA',
+        'light-on-surface': '#0B0D14',
+        'light-on-surface-variant': '#45464F',
+        'light-outline': '#C5C6D0',
+        'light-outline-variant': '#E2E2EC',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#0B0D14',
+        'dark-primary-container': '#3C0091',
+        'dark-on-primary-container': '#E9DDFF',
+        'dark-secondary': '#06B6D4',
+        'dark-on-secondary': '#0B0D14',
+        'dark-secondary-container': '#003640',
+        'dark-on-secondary-container': '#D8F6FF',
+        'dark-surface': '#0B0D14',
+        'dark-surface-container': '#151925',
+        'dark-surface-container-high': '#1E2436',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#2E3038',
+        'dark-outline-variant': '#1F2330',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="../home/Home.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_esports</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface">GamerLOK</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+        <a href="../home/Home.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../live-auction-room/LiveAuctionRoom.html" class="px-3.5 py-2 rounded font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+          <span data-design-text-token="label-lg">Live Auction</span>
+        </a>
+        <a href="../explore-players/ExplorePlayers.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Explore Players</span>
+        </a>
+        <a href="../team-dashboard/TeamDashboard.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Team Dashboard</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Admin Panel</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="activeTeamBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm">Acting: NovaStrike</span>
+        </span>
+        <button id="themeToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <span id="themeIcon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+
+    <!-- Demo Account Switcher & Auction Status Bar -->
+    <section class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="auctionStatusBadge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-success text-success font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm">LIVE BIDDING</span>
+        </span>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg">Lot #04 · Valorant Franchise Draft</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="teamSwitcher" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Demo Team Account:</label>
+        <select id="teamSwitcher" class="rounded border border-light-outline dark:border-dark-outline bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm px-3 py-1.5">
+          <option value="novastrike">NovaStrike Esports (64,500 CR)</option>
+          <option value="apex">Apex Phantoms (78,000 CR)</option>
+          <option value="titan">Titan Vanguard (52,000 CR)</option>
+        </select>
+        <button id="pauseBtn" type="button" class="px-3 py-1.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm hover:border-warning text-warning">Pause Timer</button>
+        <button id="resetLotBtn" type="button" class="px-3 py-1.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm hover:border-brand-cyan text-brand-cyan">Next Lot</button>
+      </div>
+    </section>
+
+    <!-- Live Alert Banner -->
+    <div id="liveBanner" class="hidden rounded-md border border-warning bg-light-surface-container dark:bg-dark-surface-container px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-warning" aria-hidden="true">campaign</span>
+        <span id="liveBannerText" data-design-text-token="body-md" class="font-body text-body-md">Notification</span>
+      </div>
+      <button id="dismissBanner" type="button" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dismiss</button>
+    </div>
+
+    <!-- Main 12-Col Auction Stage -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Player Profile & Performance Stats (5 cols) -->
+      <section class="lg:col-span-5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-5">
+        <div class="flex items-start gap-4">
+          <img id="playerImg" src="https://lh3.googleusercontent.com/aida/ALJJyrBUK8Oz0yvxADAMMaqbjuQZKKEijqyl_KG15wQvSyaZYYWIiCij55M7IqHVB1DeQmmrYPOxzOafFrzho7Fuc1gY96UfjcOE9r2SLKI95G7x4xzGu5jIDpEAJIb9tr6rKQ_UYxpEh1_vmshBoWk6B2VCxfV0UEIf3s0rWory6FAihqeWYz7DV0R94gRwWi9RpnyoYb8HEHgHE78pjepbLt_wHRPdLfW84KTvmhbkPH3axdPGhksqHTtJ8eaK" alt="Aarav Krypton Nair" class="w-24 h-24 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0" data-stitch-original-src="05bd2fb0fb00be5f===../../images/player_valorant_1.jpg">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <span id="playerGameBadge" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Valorant</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-success">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                Verified
+              </span>
+            </div>
+            <h2 id="playerName" data-design-text-token="headline-md" class="font-headline text-headline-md">Aarav &#34;Krypton&#34; Nair</h2>
+            <p id="playerRole" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Primary Role: Duelist · ID: KRYPTON#IND07</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="p-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">K/D Ratio</span>
+            <span id="statKD" class="font-headline text-title-lg tabular-nums">1.42</span>
+          </div>
+          <div class="p-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">ACS</span>
+            <span id="statACS" class="font-headline text-title-lg tabular-nums">268</span>
+          </div>
+          <div class="p-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Win %</span>
+            <span id="statWin" class="font-headline text-title-lg tabular-nums">64%</span>
+          </div>
+          <div class="p-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Experience</span>
+            <span id="statExp" class="font-headline text-title-lg tabular-nums">3.5 Yrs</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Tournament Achievements</h3>
+          <ul id="playerAchievements" class="flex flex-col gap-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-brand-violet text-title-md" aria-hidden="true">emoji_events</span> VCL South Asia Challengers — MVP (2025)</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-brand-cyan text-title-md" aria-hidden="true">military_tech</span> Skyesports Championship — 1st Runner-Up</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Center & Right: Live Bidding Console + Bid Feed (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+
+        <!-- Bid Readout + Timer + Controls -->
+        <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block">Current Highest Bid</span>
+              <p id="currentBidDisplay" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-headline-lg text-success tabular-nums mt-1">14,500 CR</p>
+              <span id="highestBidderDisplay" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Leading: NovaStrike Esports</span>
+            </div>
+            <div class="sm:text-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block">Countdown</span>
+              <p id="countdownDisplay" class="font-headline text-headline-lg tabular-nums text-brand-cyan mt-1">00:30</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Auto-closes at 00:00</span>
+            </div>
+            <div class="sm:text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block">Your Team Budget</span>
+              <p id="teamBudgetDisplay" class="font-headline text-title-lg tabular-nums mt-1">64,500 CR</p>
+              <span id="basePriceDisplay" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Base: 8,000 CR · Min +500</span>
+            </div>
+          </div>
+
+          <!-- Bid Action Row -->
+          <div class="pt-5 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" data-inc="500" class="inc-btn px-4 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-lg tabular-nums hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">+500 CR</button>
+              <button type="button" data-inc="1000" class="inc-btn px-4 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-lg tabular-nums hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">+1,000 CR</button>
+              <button type="button" data-inc="2500" class="inc-btn px-4 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-lg tabular-nums hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">+2,500 CR</button>
+              <button id="placeBidBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 min-w-44 inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+                <span id="placeBidLabel" data-design-text-token="label-lg">Place Bid (15,000 CR)</span>
+              </button>
+            </div>
+            <p id="bidError" class="hidden font-label text-label-sm text-error"></p>
+          </div>
+        </div>
+
+        <!-- Live Bidding History Table -->
+        <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+          <div class="px-5 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Live Bidding History</h3>
+            <span id="bidCountLabel" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 bids recorded</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                  <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Team</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Time</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Bid Amount</th>
+                </tr>
+              </thead>
+              <tbody id="bidHistoryBody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="px-5 py-3 font-body text-body-md font-semibold">NovaStrike Esports</td>
+                  <td class="px-5 py-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Just now</td>
+                  <td class="px-5 py-3 font-body text-body-md text-success tabular-nums text-right">14,500 CR</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-body text-body-md">Apex Phantoms</td>
+                  <td class="px-5 py-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12s ago</td>
+                  <td class="px-5 py-3 font-body text-body-md tabular-nums text-right">13,500 CR</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-body text-body-md">Titan Vanguard</td>
+                  <td class="px-5 py-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">25s ago</td>
+                  <td class="px-5 py-3 font-body text-body-md tabular-nums text-right">11,000 CR</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-body text-body-md">NovaStrike Esports</td>
+                  <td class="px-5 py-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">40s ago</td>
+                  <td class="px-5 py-3 font-body text-body-md tabular-nums text-right">8,500 CR</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        GamerLOK — Multi-Game Esports Player Auction Platform · Innovation Carnival Build
+      </p>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Virtual Credits Only · Real-Time Bidding Engine
+      </span>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="abc5b44201b3b366===../../images/player_bgmi_1.jpg">
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      function syncThemeIcon() { themeIcon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode'; }
+      try { if (localStorage.getItem('gamerlok_theme') === 'light') html.classList.remove('dark'); } catch (e) {}
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        html.classList.toggle('dark');
+        syncThemeIcon();
+        try { localStorage.setItem('gamerlok_theme', html.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      var teams = {
+        novastrike: { name: 'NovaStrike Esports', budget: 64500 },
+        apex: { name: 'Apex Phantoms', budget: 78000 },
+        titan: { name: 'Titan Vanguard', budget: 52000 }
+      };
+      var activeTeamKey = 'novastrike';
+      var currentBid = 14500;
+      var highestBidder = 'novastrike';
+      var selectedIncrement = 500;
+      var timer = 30;
+      var paused = false;
+      var sold = false;
+      var bidCount = 4;
+
+      var teamSwitcher = document.getElementById('teamSwitcher');
+      var activeTeamBadge = document.getElementById('activeTeamBadge');
+      var currentBidDisplay = document.getElementById('currentBidDisplay');
+      var highestBidderDisplay = document.getElementById('highestBidderDisplay');
+      var teamBudgetDisplay = document.getElementById('teamBudgetDisplay');
+      var countdownDisplay = document.getElementById('countdownDisplay');
+      var placeBidBtn = document.getElementById('placeBidBtn');
+      var placeBidLabel = document.getElementById('placeBidLabel');
+      var bidError = document.getElementById('bidError');
+      var bidHistoryBody = document.getElementById('bidHistoryBody');
+      var bidCountLabel = document.getElementById('bidCountLabel');
+      var auctionStatusBadge = document.getElementById('auctionStatusBadge');
+      var liveBanner = document.getElementById('liveBanner');
+      var liveBannerText = document.getElementById('liveBannerText');
+
+      function showBanner(msg) {
+        liveBannerText.textContent = msg;
+        liveBanner.classList.remove('hidden');
+      }
+      document.getElementById('dismissBanner').addEventListener('click', function () {
+        liveBanner.classList.add('hidden');
+      });
+
+      function render() {
+        var nextBid = currentBid + selectedIncrement;
+        currentBidDisplay.textContent = currentBid.toLocaleString() + ' CR';
+        highestBidderDisplay.textContent = 'Leading: ' + teams[highestBidder].name;
+        teamBudgetDisplay.textContent = teams[activeTeamKey].budget.toLocaleString() + ' CR';
+        activeTeamBadge.querySelector('span:last-child').textContent = 'Acting: ' + teams[activeTeamKey].name.split(' ')[0];
+        placeBidLabel.textContent = sold ? 'Auction Closed' : 'Place Bid (' + nextBid.toLocaleString() + ' CR)';
+        placeBidBtn.disabled = sold;
+        countdownDisplay.textContent = '00:' + (timer < 10 ? '0' + timer : timer);
+      }
+
+      teamSwitcher.addEventListener('change', function (e) {
+        activeTeamKey = e.target.value;
+        bidError.classList.add('hidden');
+        render();
+      });
+
+      document.querySelectorAll('.inc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedIncrement = parseInt(btn.getAttribute('data-inc'), 10);
+          render();
+        });
+      });
+
+      placeBidBtn.addEventListener('click', function () {
+        if (sold) return;
+        var nextBid = currentBid + selectedIncrement;
+        if (nextBid > teams[activeTeamKey].budget) {
+          bidError.textContent = 'Insufficient virtual credits! Remaining budget is ' + teams[activeTeamKey].budget.toLocaleString() + ' CR.';
+          bidError.classList.remove('hidden');
+          return;
+        }
+        bidError.classList.add('hidden');
+        var prevLeader = highestBidder;
+        currentBid = nextBid;
+        highestBidder = activeTeamKey;
+        timer = 30;
+        bidCount += 1;
+        bidCountLabel.textContent = bidCount + ' bids recorded';
+
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td class="px-5 py-3 font-body text-body-md font-semibold">' + teams[activeTeamKey].name + '</td>' +
+          '<td class="px-5 py-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Just now</td>' +
+          '<td class="px-5 py-3 font-body text-body-md text-success tabular-nums text-right">' + currentBid.toLocaleString() + ' CR</td>';
+        bidHistoryBody.insertBefore(tr, bidHistoryBody.firstChild);
+
+        if (prevLeader !== activeTeamKey) {
+          showBanner(teams[prevLeader].name + ' was outbid by ' + teams[activeTeamKey].name + ' at ' + currentBid.toLocaleString() + ' CR!');
+        }
+        render();
+      });
+
+      document.getElementById('pauseBtn').addEventListener('click', function () {
+        paused = !paused;
+        this.textContent = paused ? 'Resume Timer' : 'Pause Timer';
+      });
+
+      document.getElementById('resetLotBtn').addEventListener('click', function () {
+        sold = false;
+        paused = false;
+        timer = 30;
+        currentBid = 12000;
+        highestBidder = 'apex';
+        document.getElementById('playerName').textContent = 'Rohan "ShadowX" Verma';
+        document.getElementById('playerImg').src = 'https://lh3.googleusercontent.com/aida/ALJJyrApCDAgWe853BgAna_eMrrDG1mgmYImAD9_ZNi4hyAbpBOvcnQqPbxb6kDuAxniHrC268DOd0jaZqh_w59UGf_luekNKFcNbClqS15eITQWEEbDVS3_F3yQGiTm814-ZSbuCE-3ouVeGqViI_ko1QK5-LP3uIzgww97x2CSNVXK4VYj_Zt97V8cTaFVzr-Ja11q2VjE7w9qivntF_lH7UQJ9r-uAzLFYmn2y8N2OzvE8rN6Bog1YWDg';
+        document.getElementById('playerGameBadge').textContent = 'BGMI';
+        document.getElementById('playerRole').textContent = 'Primary Role: Assaulter · ID: SHADOWX_99';
+        auctionStatusBadge.querySelector('span:last-child').textContent = 'LIVE BIDDING';
+        showBanner('Lot #05 Started: Rohan "ShadowX" Verma (BGMI) — Base 12,000 CR');
+        render();
+      });
+
+      setInterval(function () {
+        if (paused || sold) return;
+        if (timer > 0) {
+          timer -= 1;
+        } else {
+          sold = true;
+          teams[highestBidder].budget -= currentBid;
+          auctionStatusBadge.querySelector('span:last-child').textContent = 'SOLD';
+          showBanner('SOLD! Winner: ' + teams[highestBidder].name + ' for ' + currentBid.toLocaleString() + ' CR.');
+        }
+        render();
+      }, 1000);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

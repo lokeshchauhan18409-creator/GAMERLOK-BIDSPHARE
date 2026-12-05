@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GamerLOK — Build Your Squad. Own The Game.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="47568d6e35da829c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-cyan': '#06B6D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'light-primary': '#6D3BD7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9DDFF',
+        'light-on-primary-container': '#23005C',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F6FF',
+        'light-on-secondary-container': '#001F26',
+        'light-surface': '#F8F9FC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F0F0FA',
+        'light-on-surface': '#0B0D14',
+        'light-on-surface-variant': '#45464F',
+        'light-outline': '#C5C6D0',
+        'light-outline-variant': '#E2E2EC',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#0B0D14',
+        'dark-primary-container': '#3C0091',
+        'dark-on-primary-container': '#E9DDFF',
+        'dark-secondary': '#06B6D4',
+        'dark-on-secondary': '#0B0D14',
+        'dark-secondary-container': '#003640',
+        'dark-on-secondary-container': '#D8F6FF',
+        'dark-surface': '#0B0D14',
+        'dark-surface-container': '#151925',
+        'dark-surface-container-high': '#1E2436',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#2E3038',
+        'dark-outline-variant': '#1F2330',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="../home/Home.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_esports</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface">GamerLOK</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+        <a href="../home/Home.html" class="px-3.5 py-2 rounded font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../live-auction-room/LiveAuctionRoom.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Live Auction</span>
+        </a>
+        <a href="../explore-players/ExplorePlayers.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Explore Players</span>
+        </a>
+        <a href="../team-dashboard/TeamDashboard.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Team Dashboard</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Admin Panel</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm">Demo: NovaStrike</span>
+        </span>
+        <button id="notifBtn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm tabular-nums">3</span>
+        </button>
+        <button id="themeToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <span id="themeIcon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Drawer Toast -->
+  <div id="notifPanel" class="hidden fixed top-20 right-6 z-40 w-80 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-4 shadow-lg">
+    <div class="flex items-center justify-between mb-3">
+      <span data-design-text-token="title-md" class="font-title text-title-md">Live Alerts</span>
+      <button id="closeNotif" type="button" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Dismiss</button>
+    </div>
+    <ul class="flex flex-col gap-2.5 text-body-md">
+      <li class="p-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-label text-label-sm text-success block">LIVE AUCTION</span>
+        <span data-design-text-token="body-md">Lot #04 — Aarav &#34;Krypton&#34; Nair bidding open at 14,500 CR.</span>
+      </li>
+      <li class="p-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-label text-label-sm text-warning block">OUTBID ALERT</span>
+        <span data-design-text-token="body-md">Apex Phantoms outbid NovaStrike on Lot #03.</span>
+      </li>
+      <li class="p-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-label text-label-sm text-brand-cyan block">APPROVED</span>
+        <span data-design-text-token="body-md">20 demo players and 5 teams ready for Innovation Carnival.</span>
+      </li>
+    </ul>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-12">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container min-h-96 grid grid-cols-1 lg:grid-cols-12 items-center">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyv3YVZ4F2TzJ5nArHgWGNf2ZIlGN2DCJ9uYk85hZbq8yJvtV1BqkgVFpoPKMkuC9tNm3gRMao24Gq5X8WEipK-gStdB17qF4COub446ky8pejCk85mQR0ehvRFyJrlnRxYvqh4iKiYTcMsqCqjTn7uAr3gBhJCAh8nQnw_Myk1Um2VipLBIYGOagaEjvy09fRCTbGwCb4vhAMjH18wJHjjrncqyj08le1eKdEr2iZQHlYrdY" alt="GamerLOK futuristic esports auction stage" class="absolute inset-0 w-full h-full object-cover opacity-35" data-stitch-original-src="0f5f3c1295c2bd47===../../images/hero_arena.jpg">
+      <div class="relative z-10 lg:col-span-7 p-8 lg:p-12 flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-surface-container-high border border-success text-success">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 04 AUCTION LIVE · 10 LOTS</span>
+        </div>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+          Build Your Squad. Own The Game.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+          Real-time multi-game esports player auctions for BGMI, Valorant, Free Fire, COD Mobile, and Fortnite. Manage your 100,000 CR franchise budget, outbid rival owners, and lock in championship rosters.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../live-auction-room/LiveAuctionRoom.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg">Enter Live Auction Room</span>
+          </a>
+          <a href="../explore-players/ExplorePlayers.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-dark-outline bg-dark-surface text-dark-on-surface font-label text-label-lg hover:border-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Explore 20 Players</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Lot Preview Card inside Hero -->
+      <div class="relative z-10 lg:col-span-5 p-6 lg:pr-10">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-dark-surface-container border border-dark-outline p-5 flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUK8Oz0yvxADAMMaqbjuQZKKEijqyl_KG15wQvSyaZYYWIiCij55M7IqHVB1DeQmmrYPOxzOafFrzho7Fuc1gY96UfjcOE9r2SLKI95G7x4xzGu5jIDpEAJIb9tr6rKQ_UYxpEh1_vmshBoWk6B2VCxfV0UEIf3s0rWory6FAihqeWYz7DV0R94gRwWi9RpnyoYb8HEHgHE78pjepbLt_wHRPdLfW84KTvmhbkPH3axdPGhksqHTtJ8eaK" alt="Aarav Krypton Nair" class="w-12 h-12 rounded object-cover border border-dark-outline" data-stitch-original-src="05bd2fb0fb00be5f===../../images/player_valorant_1.jpg">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-cyan block">LOT #04 · VALORANT</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Aarav &#34;Krypton&#34; Nair</h2>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-dark-surface-container-high border border-success text-success font-label text-label-sm tabular-nums" id="heroTimer">00:28</span>
+          </header>
+          <div class="grid grid-cols-3 gap-3 py-3 border-y border-dark-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">Current Bid</span>
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-success tabular-nums">14,500 CR</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">Role</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Duelist</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">Leading</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">NovaStrike</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-3">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant tabular-nums">Min Increment: +500 CR</span>
+            <a href="../live-auction-room/LiveAuctionRoom.html" class="px-4 py-2 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg">Bid Now</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Platform Stats Row -->
+    <section aria-label="Platform Statistics" class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Verified Players</span>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">20</p>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Across 5 esports titles</span>
+      </article>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Franchise Teams</span>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">5</p>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">100,000 CR starting cap</span>
+      </article>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Highest Sale</span>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-brand-cyan">24,000 CR</p>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">ViperX (BGMI IGL)</span>
+      </article>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Auction Lots</span>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-success">10</p>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">1 Live · 6 Scheduled · 3 Sold</span>
+      </article>
+    </section>
+
+    <!-- Innovation Carnival Demo Mode Role Switcher -->
+    <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-violet uppercase">Innovation Carnival Demo Mode</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md mt-1">Test Every Role Workflow</h2>
+        </div>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant role access with pre-seeded 20 players, 5 teams, and 10 auctions.</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <a href="../live-auction-room/LiveAuctionRoom.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Team Owner</span>
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">gavel</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">NovaStrike &amp; Apex Owners</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Place real-time bids, switch between rival teams, and track your 100,000 CR budget.</p>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">Launch Live Bidding →</span>
+        </a>
+
+        <a href="../admin-dashboard/AdminDashboard.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4 hover:border-light-secondary dark:hover:border-dark-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Admin</span>
+            <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">Tournament Admin Desk</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Approve player registrations, start or pause auctions, and inspect team spending analytics.</p>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary dark:text-dark-secondary">Open Admin Panel →</span>
+        </a>
+
+        <a href="../explore-players/ExplorePlayers.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4 hover:border-success transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-success text-success font-label text-label-sm">Player Scout</span>
+            <span class="material-symbols-outlined text-success" aria-hidden="true">person_search</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">Multi-Game Player Pool</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Filter 20 verified pros across BGMI, Valorant, Free Fire, COD Mobile, and Fortnite.</p>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-success">Browse Roster Pool →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Multi-Game Featured Players -->
+    <section class="flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Featured Auction Prospects</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top-rated verified players across supported esports titles.</p>
+        </div>
+        <a href="../explore-players/ExplorePlayers.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">View All 20 →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <article class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrApCDAgWe853BgAna_eMrrDG1mgmYImAD9_ZNi4hyAbpBOvcnQqPbxb6kDuAxniHrC268DOd0jaZqh_w59UGf_luekNKFcNbClqS15eITQWEEbDVS3_F3yQGiTm814-ZSbuCE-3ouVeGqViI_ko1QK5-LP3uIzgww97x2CSNVXK4VYj_Zt97V8cTaFVzr-Ja11q2VjE7w9qivntF_lH7UQJ9r-uAzLFYmn2y8N2OzvE8rN6Bog1YWDg" alt="Rohan ShadowX Verma" class="w-12 h-12 rounded object-cover" data-stitch-original-src="abc5b44201b3b366===../../images/player_bgmi_1.jpg">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">Rohan &#34;ShadowX&#34;</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-cyan">BGMI · Assaulter</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Base Price</span>
+              <span class="font-title text-title-md tabular-nums">12,000 CR</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Finishes/Match</span>
+              <span class="font-title text-title-md tabular-nums">4.8</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx7tD7HHKo-WtoivRslNPB8Rm3mrnfGF9JLQ3zOw_8Y4WOb473SIPhI8iG1YOlHYop85BfQps96eqUN8Le9zt_wHc_pyPS6VpqBkXAp8WkaJLJRbgQIpsvnbvztNloTR5M16h9cjUutCT5aaLEAadTJXcKPwoITagqMRy4nxKDjj2JlWE0n07IgnQePOrdaUCjZXd2TnBlWDPq_d_mYXSkNCrGtpAJ966JaBsh8OMEwLvaKZ0Yscb-BWjhyQ" alt="Ananya Valkyrie Sen" class="w-12 h-12 rounded object-cover" data-stitch-original-src="8763e4a1ce05aac2===../../images/player_freefire_1.jpg">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">Ananya &#34;Valkyrie&#34;</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-on-primary-container">Free Fire · Rusher</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Base Price</span>
+              <span class="font-title text-title-md tabular-nums">9,500 CR</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Headshot %</span>
+              <span class="font-title text-title-md tabular-nums">58%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxHYpt1YVDyBcqVlmqmaQOKf2U5plJ_CPEUkBuNdzLeQwFVWRpCi_kAOTPKnQR8dgF5jPYwPvj7rUdtXOJPi0IBJA1QnM-ED38WuFyLMH_7G0ngeV6q8LP1okEKNe7kGlfD2mt2ia0-7W7oLX8HU-pHx3dJ-dyvavgjXyWovBp_mixEmfX6hApR1nnwygOPKQn82U8lRZCohJx2JVC9wpWSsXr45JMo_4P9Z-6fc2avxxwK7yYpD-G" alt="Kabir GhostM Rao" class="w-12 h-12 rounded object-cover" data-stitch-original-src="9bc4aeb40dc467fc===../../images/player_codm_1.jpg">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">Kabir &#34;GhostM&#34;</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-cyan">COD Mobile · Sniper</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Base Price</span>
+              <span class="font-title text-title-md tabular-nums">10,000 CR</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Accuracy</span>
+              <span class="font-title text-title-md tabular-nums">71.4%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJ648KnKZlQp70djV1TzMGjzuUEFkO26LxRXuDgLrZSMBfgeP3VdVLiVNqMBZBDnJJ6nMsYOlF1b88BRw8EOJs9t8vVSvxMxb-2hVgSrchDV5F1PqjKhD8cLDM6dfZ4VmrxuvePfYIK6AG_EY4soJarXuOtIGmvuk5rD5NnMLLdxMqxOuvIyXR9Uf5EHLj6VxPaeT4YeEWO49YTl-uSVIyj5mtTI2BDNdWTY3UpFArPYOgRTDZtQ" alt="Dev Zephyr Kulkarni" class="w-12 h-12 rounded object-cover" data-stitch-original-src="a84d94f032c9fa66===../../images/player_fortnite_1.jpg">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">Dev &#34;Zephyr&#34;</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-on-primary-container">Fortnite · IGL / Builder</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Base Price</span>
+              <span class="font-title text-title-md tabular-nums">11,000 CR</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Win Rate</span>
+              <span class="font-title text-title-md tabular-nums">29.5%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        GamerLOK — Multi-Game Esports Player Auction Platform · Innovation Carnival Build
+      </p>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Virtual Credits Only · Real-Time Bidding Engine
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      function syncThemeIcon() {
+        themeIcon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+      }
+      try {
+        var saved = localStorage.getItem('gamerlok_theme');
+        if (saved === 'light') html.classList.remove('dark');
+      } catch (e) {}
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        html.classList.toggle('dark');
+        syncThemeIcon();
+        try {
+          localStorage.setItem('gamerlok_theme', html.classList.contains('dark') ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      var notifBtn = document.getElementById('notifBtn');
+      var notifPanel = document.getElementById('notifPanel');
+      var closeNotif = document.getElementById('closeNotif');
+      notifBtn.addEventListener('click', function () { notifPanel.classList.toggle('hidden'); });
+      closeNotif.addEventListener('click', function () { notifPanel.classList.add('hidden'); });
+
+      var sec = 28;
+      var heroTimer = document.getElementById('heroTimer');
+      setInterval(function () {
+        sec = sec > 0 ? sec - 1 : 30;
+        heroTimer.textContent = '00:' + (sec < 10 ? '0' + sec : sec);
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>
